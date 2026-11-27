@@ -1,7 +1,7 @@
 ---
 title: "Quantum Technology Atlas"
 date: 2026-09-30
-summary: "Every quantum-computing technology (111) and every quantum machine built, announced or planned (182): analysed and summarised, partitioned by seven stable design attributes, compared and combined in dozens of ways — with a brief on every technology and a card on every machine. English / Русский / עברית; CC BY 4.0."
+summary: "Every quantum-computing technology (123) and every quantum machine built, announced or planned (191): analysed and summarised, partitioned by seven stable design attributes, compared and combined in dozens of ways — with a brief on every technology and a card on every machine. English / Русский / עברית; CC BY 4.0."
 author: "Raveh Neeman"
 # The stub has no body, so the list card would print a reading time of "0 min".
 ShowReadingTime: false
