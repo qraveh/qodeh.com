@@ -71,14 +71,14 @@ export function textFragment(text) {
 
 // The groups, in the order they are shown; a document's kind decides its group.
 export const GROUPS = [
-  { id: "site", label: "On this site", kinds: ["page", "publication", "project", "lecture"] },
+  { id: "site", label: "On this site", kinds: ["page", "publication", "project", "lecture", "document"] },
   { id: "technology", label: "Atlas · technologies", kinds: ["technology"] },
   { id: "machine", label: "Atlas · machines", kinds: ["machine"] },
   { id: "organisation", label: "Atlas · organisations", kinds: ["organisation"] },
   { id: "architecture", label: "Atlas · architectures", kinds: ["architecture"] },
   { id: "glossary", label: "Atlas · glossary", kinds: ["glossary"] },
 ];
-export const KIND_LABEL = { page: "Page", publication: "Publication", project: "Project", lecture: "Lecture",
+export const KIND_LABEL = { page: "Page", publication: "Publication", project: "Project", lecture: "Lecture", document: "PDF",
   technology: "Technology", machine: "Machine", organisation: "Organisation", architecture: "Architecture", glossary: "Glossary" };
 
 // Search a list of documents: [{group, items: [{doc, m}], total}] with the items of each group ranked.

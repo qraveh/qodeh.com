@@ -19,7 +19,11 @@ Writes, under public/search/:
                        fetched when the search opens (≈1 MB compressed in English: too much to preload on every visit)
 Stdlib only (runs in the deploy and locally).
 
-Usage: python scripts/build_search_index.py <public-dir> [--glossary <qt-map data dir>]
+Files that are no page of their own (a PDF that no page links to, such as /files/Greek-Scientific-Alphabet.pdf) join
+site.json from data/search-documents.json: [{"t", "u", "k": "document", "d", "x"}], the text written for the search in
+every language a reader may type; the build stops if a listed file is not in the built output.
+
+Usage: python scripts/build_search_index.py <public-dir> [--glossary <qt-map data dir>] [--documents <json>]
 """
 import argparse, html, json, os, re, sys
 from html.parser import HTMLParser
@@ -177,6 +181,24 @@ def site_docs(public):
     return docs
 
 
+DOCUMENTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "search-documents.json")
+
+
+def extra_docs(public, path):
+    """The listed files that are no page (data/search-documents.json); each must exist in the built output."""
+    if not path or not os.path.exists(path):
+        return []
+    docs = json.load(open(path, encoding="utf-8"))
+    for d in docs:
+        missing = [k for k in ("t", "u", "k", "d", "x") if not isinstance(d.get(k), str) or not d[k].strip()]
+        if missing:
+            sys.exit(f"{path}: {d.get('u')!r} lacks {missing}")
+        if not d["u"].startswith("/") or not os.path.isfile(os.path.join(public, d["u"].lstrip("/").replace("/", os.sep))):
+            sys.exit(f"{path}: {d['u']} is not a file of the built site")
+        d["x"] = squash(d["x"])
+    return [{k: d[k] for k in ("t", "u", "k", "d", "x")} for d in docs]
+
+
 def atlas_docs(public):
     """{lang: [record documents]} from the record pages under public/<ATLAS>/[<lang>/]<kind>/<id>.html."""
     root = os.path.join(public, ATLAS.replace("/", os.sep))
@@ -235,9 +257,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("public")
     ap.add_argument("--glossary", help="the pinned Atlas commit's data/ directory (glossary-own.json, glossary-field.json)")
+    ap.add_argument("--documents", default=DOCUMENTS, help="files that are no page, to list in site.json "
+                    "(default: data/search-documents.json; an empty string for none)")
     a = ap.parse_args()
     out_dir = os.path.join(a.public, "search")
-    n = write(os.path.join(out_dir, "site.json"), {"v": 1, "docs": site_docs(a.public)})
+    n = write(os.path.join(out_dir, "site.json"), {"v": 1, "docs": site_docs(a.public) + extra_docs(a.public, a.documents)})
     print(f"search/site.json: {n:,} B")
     records = atlas_docs(a.public)
     folders = {L: ("" if L == "en" else L + "/") for L in records}

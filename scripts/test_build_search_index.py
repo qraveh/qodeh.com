@@ -66,6 +66,8 @@ class BuildSearchIndex(unittest.TestCase):
         shutil.rmtree(self.tmp, ignore_errors=True)
 
     def build(self, *extra):
+        if "--documents" not in extra:
+            extra = (*extra, "--documents", "")                                # not the repository's own list
         r = subprocess.run([sys.executable, "-I", BUILD, self.pub, *extra], capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(r.returncode, 0, r.stderr)
         def load(n):
@@ -108,6 +110,33 @@ class BuildSearchIndex(unittest.TestCase):
         self.assertEqual([g["t"] for g in en], ["[D]", "T1"])                  # the placeholder entry waits for the Atlas build
         self.assertEqual({g["t"]: g["d"] for g in ru}, {"[D]": "Продемонстрировано", "T1": "Energy-relaxation time"})
         self.assertEqual({g["u"] for g in ru}, {f"/{ATLAS}/ru/"})
+
+    def test_documents(self):
+        write(self.pub, "files/table.pdf", "%PDF-1.4")
+        docs = os.path.join(self.tmp, "documents.json")
+        dump(docs, [{"t": "Greek table", "u": "/files/table.pdf", "k": "document", "d": "One page",
+                     "x": "alpha  beta\n альфа бета אלפא בטא"}])
+        site = self.build("--documents", docs)("site.json")["docs"]
+        d = [x for x in site if x["u"] == "/files/table.pdf"]
+        self.assertEqual(len(d), 1)
+        self.assertEqual(d[0]["k"], "document")
+        self.assertEqual(d[0]["x"], "alpha beta альфа бета אלפא בטא")
+        self.assertIn("/about/", {x["u"] for x in site})                       # the pages are still there
+
+    def test_document_missing_file_stops(self):
+        docs = os.path.join(self.tmp, "documents.json")
+        dump(docs, [{"t": "Gone", "u": "/files/gone.pdf", "k": "document", "d": "d", "x": "x"}])
+        r = subprocess.run([sys.executable, "-I", BUILD, self.pub, "--documents", docs], capture_output=True, text=True)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("/files/gone.pdf", r.stderr)
+
+    def test_repository_documents_list(self):
+        here = os.path.join(HERE, "..", "data", "search-documents.json")
+        with open(here, encoding="utf-8") as fh:
+            docs = json.load(fh)
+        for d in docs:
+            self.assertEqual(d["k"], "document")
+            self.assertTrue(os.path.isfile(os.path.join(HERE, "..", "static", d["u"].lstrip("/"))), d["u"])
 
     def test_without_atlas(self):
         shutil.rmtree(os.path.join(self.pub, "publications", "quantum-technology-atlas"))

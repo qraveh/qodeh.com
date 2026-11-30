@@ -1,7 +1,7 @@
 // Tests for assets/js/qsearch/core.js. Run: node --test tests/
 import test from "node:test";
 import assert from "node:assert/strict";
-import { compile, scan, snippet, matchDoc, search, textFragment, fragmentFor, escapeRe } from "../assets/js/qsearch/core.js";
+import { compile, scan, snippet, matchDoc, search, textFragment, fragmentFor, escapeRe, KIND_LABEL } from "../assets/js/qsearch/core.js";
 
 test("a query is a regular expression; one that does not parse is taken literally", () => {
   const c = compile("[bg]ui");
@@ -56,6 +56,18 @@ test("site pages group together whatever their section", () => {
   assert.equal(r.length, 1);
   assert.equal(r[0].group.id, "site");
   assert.equal(r[0].total, 2);
+});
+
+test("a document joins the site's group, found in any script its text is written in", () => {
+  const docs = [{ t: "Greek Scientific Alphabet", u: "/files/g.pdf", k: "document", d: "", x: "alpha альфа אלפא" },
+    { t: "About", u: "/about/", k: "page", d: "", x: "mission" }];
+  for (const q of ["alpha", "АЛЬФА", "אלפא"]) {
+    const r = search(docs, compile(q));
+    assert.equal(r.length, 1, q);
+    assert.equal(r[0].group.id, "site");
+    assert.equal(r[0].items[0].doc.u, "/files/g.pdf");
+  }
+  assert.equal(KIND_LABEL.document, "PDF");
 });
 
 test("text fragments escape the directive's delimiters", () => {

@@ -71,6 +71,11 @@ already running.
   - `atlas-<lang>-text.json` holds the records' full text (about 1 MB in
     English), fetched when the search opens.
   - `/search/*` is served `no-cache`.
+- Files that are no page and that no page links to (such as
+  `/files/Greek-Scientific-Alphabet.pdf`) are found by the search alone: each is
+  listed in `data/search-documents.json` with a title, a description and a text
+  written in every language a reader may type (English, Russian, Hebrew). The
+  index build stops if a listed file is missing from the built site.
 - Tests: `python scripts/test_build_search_index.py`,
   `node --test tests/qsearch_core.test.mjs`. Both run in the deploy before the
   index is built.

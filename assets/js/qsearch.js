@@ -160,7 +160,8 @@ function mark(text, at) {
 }
 
 function href(doc, m) {
-  return doc.k === "glossary" ? doc.u : doc.u + textFragment(fragmentFor(doc, m));
+  // a glossary hit opens the Atlas's Find; a document (a PDF) has no text for a fragment to point at
+  return doc.k === "glossary" || doc.k === "document" ? doc.u : doc.u + textFragment(fragmentFor(doc, m));
 }
 
 function render(groups, c) {
