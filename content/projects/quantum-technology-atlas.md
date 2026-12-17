@@ -1,11 +1,14 @@
 ---
 title: "Quantum Technology Atlas"
+# The flagship: first in every list it is in, drawn as a larger card with the "Flagship" pill and the
+# month of the live Atlas revision (layouts/_default/list.html).
+featured: true
 date: 2026-09-30
 lastmod: 2026-10-02
 # Search engines show this line (at most 160 characters); the summary below stays for the list cards.
 description: "Every quantum-computing technology (126) and every quantum machine built, announced or planned (194), compared on seven design attributes — a brief on each."
 summary: "Every quantum-computing technology (126) and every quantum machine built, announced or planned (194): analysed, summarised and partitioned by seven stable design attributes, with a brief on every technology and a card on every machine. English / Русский / עברית; CC BY 4.0."
-# First in the list: SelectiveMirror has weight 1 too, and the later date sorts first.
+# `featured` above puts it first; the weight stays for any list that does not go through list.html.
 weight: 1
 # The Atlas's own sharing card (static/images/), so a shared link to this page shows it too.
 cover:

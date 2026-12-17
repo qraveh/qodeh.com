@@ -1,5 +1,8 @@
 ---
 title: "Quantum Technology Atlas"
+# The flagship: first in every list it is in, drawn as a larger card with the "Flagship" pill and the
+# month of the live Atlas revision (layouts/_default/list.html).
+featured: true
 date: 2026-09-30
 summary: "Every quantum-computing technology (126) and every quantum machine built, announced or planned (194): analysed and summarised, partitioned by seven stable design attributes, compared and combined in dozens of ways — with a brief on every technology and a card on every machine. English / Русский / עברית; CC BY 4.0."
 author: "Raveh Neeman"

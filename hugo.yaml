@@ -96,6 +96,12 @@ params:
     - name: rss
       url: "/index.xml"
 
+  # Month of the live Quantum Technology Atlas revision, printed on its flagship card in the lists as
+  # "Updated <month year>" (layouts/_default/list.html). The deploy sets it from the date of the last
+  # commit to infra/atlas-pin.env (HUGO_PARAMS_ATLASUPDATED in .github/workflows/deploy-aws.yml); empty
+  # here, so a local build prints no such line.
+  atlasUpdated: ""
+
   # Search: assets/js/qsearch.js over search/*.json (scripts/build_search_index.py, run at deploy); the /search/ page
   # has layout "qsearch" so that PaperMod's Fuse.js search (layout "search") is not loaded.
 
@@ -123,12 +129,14 @@ menu:
     - identifier: qtatlas
       name: QT Atlas
       # Was "QT Map" until the rename of 28 Sep 2026; its "beta" pill came off
-      # with the 2026.09 release (30 Sep 2026). The "New" pill is on from
-      # 1 Oct 2026, the day the Atlas was announced; delete `post` to take it
-      # off, or make it '<span class="nav-badge">beta</span>' for a status pill.
-      # PaperMod renders `post` unescaped; the pills, and why the "New" one has
+      # with the 2026.09 release (30 Sep 2026). It wore a "New" pill from
+      # 1 Oct 2026, the day the Atlas was announced, until 17 Dec 2026, when
+      # the pill became "Flagship": a role, which does not go stale as "New"
+      # does. Delete `post` to take it off, or make it
+      # '<span class="nav-badge">beta</span>' for a status pill.
+      # PaperMod renders `post` unescaped; the pills, and why the filled one has
       # a space before it, are in css/extended/nav-badge.css.
-      post: ' <span class="nav-badge nav-badge--new">New</span>'
+      post: ' <span class="nav-badge nav-badge--flagship">Flagship</span>'
       url: /publications/quantum-technology-atlas/
       # Leftmost, SCE Monitor right of it — editor, 2026-09-24. This reverses the
       # Monitor-first order of 2026-08-24.

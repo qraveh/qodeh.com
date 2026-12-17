@@ -3,8 +3,10 @@
    - .nav-badge alone — a status qualifier: the "beta" pill QT Map / QT Atlas
      wore until the 2026.09 release (30 Sep 2026); unused now, kept for the
      next pre-release;
-   - .nav-badge.nav-badge--new — the "New" pill QT Atlas wears from 1 Oct 2026,
-     the day the Atlas was announced; styled at the end of this file.
+   - .nav-badge.nav-badge--flagship — the filled "Flagship" pill QT Atlas wears
+     (it said "New" from 1 Oct 2026, the day the Atlas was announced, to
+     17 Dec 2026); styled at the end of this file. The same pill marks the
+     Atlas's flagship card in the lists (css/extended/featured.css).
 
    Injected through the menu entry's `post` in hugo.yaml, which PaperMod prints
    unescaped, so no header partial is forked for them.
@@ -48,16 +50,16 @@
     text-decoration: none;
 }
 
-/* "New" — the announcement pill. Its job is the opposite of the status pill's:
+/* "Flagship" — the filled pill. Its job is the opposite of the status pill's:
    that one qualifies its item and keeps quiet, this one is there to draw the
    eye to it, so it is filled. The fill is the logo's own gradient — the waves
    run azure at the crest, cobalt through the body, deep blue at the base — so
    the pill reads as a piece of the brand rather than a sticker from elsewhere,
    and it stays the same in the dark theme, as the logo does. White on it holds
    at least 5:1 across the band the letters occupy (7.2:1 on #0B43E4). */
-.nav-badge--new {
+.nav-badge--flagship {
     /* hugo.yaml puts a real space before this pill, so a screen reader names
-       the link "QT Atlas New", not "QT AtlasNew" (an inline-block is no word
+       the link "QT Atlas Flagship", not "QT AtlasFlagship" (an inline-block is no word
        boundary); the space plus 2px make the status pill's 6px gap. */
     margin-left: 2px;
     padding: 0 6px;
@@ -79,9 +81,9 @@
     animation: nav-badge-glint 5s ease-in-out 1s 3;
 }
 
-/* The status pill's dark rule above outranks a bare class; the "New" pill
+/* The status pill's dark rule above outranks a bare class; the "Flagship" pill
    keeps its own colors in both themes. */
-:root[data-theme="dark"] .nav-badge--new {
+:root[data-theme="dark"] .nav-badge--flagship {
     border-color: transparent;
     color: #fff;
 }
@@ -92,7 +94,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .nav-badge--new {
+    .nav-badge--flagship {
         animation: none;
     }
 }

@@ -65,6 +65,10 @@ jobs:
           HUGO_ENVIRONMENT: production
           TZ: Asia/Jerusalem
         run: |
+          # "Updated <month year>" on the Atlas's flagship card: the date of the live Atlas revision, i.e. of
+          # the last commit to its pin (the checkout above has the full history)
+          export HUGO_PARAMS_ATLASUPDATED="$(git log -1 --format=%cI -- infra/atlas-pin.env)"
+          test -n "$HUGO_PARAMS_ATLASUPDATED"
           hugo --gc --minify --baseURL "https://qodeh.com/"
 
       # ---- Quantum Technology Atlas ---------------------------------------------------------------
