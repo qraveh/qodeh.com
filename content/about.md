@@ -12,7 +12,7 @@ ShowBreadCrumbs: false
 
 I’m **Raveh Neeman**, a quantum computing researcher based in Israel.
 
-Nearly 30 years of experience in chip architecture, design, verification, and management, with 30+ tapeouts behind me. Five years of studying and researching quantum computing.
+Nearly 30 years of experience in chip architecture, design, verification, and management, with 30+ tapeouts behind me. Six years of studying and researching quantum computing.
 
 My mission is to architect, then build, the most powerful quantum computer in the world.
 
