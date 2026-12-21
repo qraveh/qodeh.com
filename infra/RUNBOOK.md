@@ -43,6 +43,15 @@ aws s3api put-public-access-block --bucket qodeh-com-logs \
   **standard logging (v2) to `qodeh-com-logs`** — this is the permanent
   per-request history that outlives the console reports' 60-day window;
   price class `PriceClass_All` (best latency incl. Israel edge).
+- **Log signals (2026-12-21).** The function also calls `cf.logCustomData()` with a
+  few headers that standard logs do not carry (Signature-Agent, Accept-Language,
+  Sec-Fetch-*, Sec-CH-UA platform/mobile, header count). They reach the logs only
+  when the standard logging (v2) delivery selects `viewer-request-log-data`; add
+  `c-country` and `asn` at the same time:
+  `aws logs describe-deliveries` → `aws logs update-delivery-configuration --id <id>
+  --record-fields <current fields…> c-country asn viewer-request-log-data`. Test the
+  function before publishing: `node infra/cloudfront-viewer-request.test.js`, then
+  `aws cloudfront test-function` on the DEVELOPMENT stage, then `publish-function`.
 - After creation: S3 bucket policy on `qodeh-com-site` allowing
   `cloudfront.amazonaws.com` with `AWS:SourceArn` = the distribution ARN.
 
